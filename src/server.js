@@ -1,0 +1,44 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const  folio = require('./components/folio');
+
+
+
+
+const dotenv = require ('dotenv');
+
+
+
+
+const app = express();
+const port = 6700;
+
+const cors = require('cors');
+app.use(cors());
+dotenv.config();
+
+
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log('Главный маршрутизатор сервер успешно подключен');
+    })
+    .catch(err => {
+        console.log('Ошибка подключения к MongoDB:', err);
+    });
+
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+
+
+app.use('/portfol', folio);
+
+
+
+
+
+
+app.listen(port, () => {
+    console.log(`Сервер работает на порту ${port}`);
+});
